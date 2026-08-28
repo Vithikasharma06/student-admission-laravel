@@ -191,6 +191,62 @@
 
     </div>
 
+    <form method="GET" action="/teacher/dashboard">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search student by name..."
+        value="{{ request('search') }}"
+    >
+
+    <button type="submit">
+        Search
+    </button>
+
+    @if ($admissions->count() > 0)
+
+    {{-- Student table --}}
+
+@else
+
+    <div class="empty-state">
+        <h3>No students found</h3>
+
+        @if (request('search') && request('course_id'))
+            <p>
+                No student named
+                <strong>{{ request('search') }}</strong>
+                is enrolled in the selected course.
+            </p>
+
+        @elseif (request('search'))
+            <p>
+                No student found with that name.
+            </p>
+
+        @elseif (request('course_id'))
+            <p>
+                No students are enrolled in the selected course.
+            </p>
+
+        @else
+            <p>
+                No admissions found.
+            </p>
+        @endif
+    </div>
+
+@endif
+
+    @if(request('search'))
+        <a href="/teacher/dashboard">
+            Clear
+        </a>
+    @endif
+
+    </form>
+
 
     <div class="filter">
 

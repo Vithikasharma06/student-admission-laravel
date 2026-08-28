@@ -16,6 +16,16 @@ class TeacherDashboardController extends Controller
         $query = Admission::with(['user', 'course'])
             ->where('status', 'approved');
 
+        // Search student by name
+        if ($request->filled('search')) {
+
+            $search = $request->search;
+
+            $query->whereHas('user', function ($q) use ($search) {
+                $q->where('name', 'like', '%' . $search . '%');
+            });
+        }
+
         // If a course was selected from the dropdown,
         // only show admissions belonging to that course
         if ($request->course_id) {

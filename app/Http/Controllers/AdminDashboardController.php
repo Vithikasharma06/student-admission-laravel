@@ -8,14 +8,36 @@ use Illuminate\Support\Facades\Auth;
 
 class AdminDashboardController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        // Get the currently logged-in user
         $user = Auth::user();
 
-        $admissions = Admission::with(['user', 'course'])
-            ->orderBy('created_at', 'desc')
-            ->get();
+        // Start building the admissions query
+        $query = Admission::with(['user', 'course'])
+            ->orderBy('created_at', 'desc');
 
+        // Search student by name
+        if ($request->filled('search')) {
+
+            $search = $request->search;
+
+            $query->whereHas('user', function ($q) use ($search) {
+                $q->where('name', 'like', '%' . $search . '%');
+            });
+
+            if ($request->filled('course_id')) {
+        $query->where('course_id', $request->course_id);
+    }
+
+        }
+
+        // Execute the query
+        $admissions = $query->get();
+
+        $courses = \App\Models\Course::all();
+
+        // Send user and admissions to the Blade view
         return view('admin.dashboard', compact(
             'user',
             'admissions'

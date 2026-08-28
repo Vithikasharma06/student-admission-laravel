@@ -320,6 +320,29 @@
 
     @endphp
 
+    <form method="GET" action="/admin/dashboard">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search student by name..."
+        value="{{ request('search') }}"
+    >
+
+    <button type="submit">
+        Search
+    </button>
+
+    @if(request('search'))
+        <a href="/admin/dashboard">
+            Clear
+        </a>
+    @endif
+
+</form>
+
+<br>
+
 
     <div class="stats">
 
