@@ -71,34 +71,188 @@
             color: #6b7280;
         }
 
-        .filter {
-            background: white;
-            padding: 20px;
-            border-radius: 12px;
-            margin-bottom: 25px;
-            box-shadow: 0 3px 15px rgba(0,0,0,.06);
-        }
+/* 
+   SEARCH & FILTER SECTIONorj98dfh98eyfgug87e5qbithikabshamendiusrtw
 
-        .filter label {
-            font-weight: bold;
-            margin-right: 10px;
-        }
+.filter-section {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 16px;
+    margin: 25px 0;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
 
-        .filter select {
-            padding: 9px;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-        }
+.filter-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 18px;
+    flex-wrap: wrap;
+}
 
-        .filter button {
-            padding: 9px 15px;
-            margin-left: 7px;
-            background: #111827;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-        }
+.filter-group {
+    flex: 1;
+    min-width: 240px;
+}
+
+.filter-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 8px;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    pointer-events: none;
+}
+
+.filter-group input,
+.filter-group select {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    background: #f9fafb;
+    font-size: 14px;
+    color: #111827;
+    outline: none;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.filter-group input {
+    padding-left: 42px;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+    border-color: #4f46e5;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+.filter-group input::placeholder {
+    color: #9ca3af;
+}
+
+
+/* Buttons */
+
+.filter-button-group {
+    display: flex;
+    gap: 10px;
+}
+
+.search-btn,
+.clear-btn {
+    height: 46px;
+    padding: 0 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+
+/* Search */
+
+.search-btn {
+    border: none;
+    background: #4f46e5;
+    color: white;
+}
+
+.search-btn:hover {
+    background: #4338ca;
+    transform: translateY(-1px);
+}
+
+
+/* Clear */
+
+.clear-btn {
+    background: #f3f4f6;
+    color: #374151;
+    border: 1px solid #d1d5db;
+}
+
+.clear-btn:hover {
+    background: #e5e7eb;
+}
+
+
+/* 
+   NO RESULTS
+ */
+
+.no-results {
+    text-align: center;
+    padding: 50px 20px;
+    margin: 25px 0;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+}
+
+.no-results-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.no-results h3 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    color: #111827;
+}
+
+.no-results p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+
+/* 
+   RESPONSIVE
+ */
+
+@media (max-width: 768px) {
+
+    .filter-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-group {
+        width: 100%;
+    }
+
+    .filter-button-group {
+        width: 100%;
+    }
+
+    .search-btn,
+    .clear-btn {
+        flex: 1;
+    }
+
+}
 
         .table-box {
             background: white;
@@ -193,97 +347,84 @@
 
     <form method="GET" action="/teacher/dashboard">
 
-    <input
-        type="text"
-        name="search"
-        placeholder="Search student by name..."
-        value="{{ request('search') }}"
-    >
+    <!-- Search & Filter Section -->
+<div class="filter-section">
 
-    <button type="submit">
-        Search
-    </button>
+    <form method="GET" action="{{ url('/teacher/dashboard') }}" class="filter-form">
 
-    @if ($admissions->count() > 0)
+        <!-- Search Student -->
+        <div class="filter-group">
+            <label for="search">Search Student</label>
 
-    {{-- Student table --}}
+            <div class="input-wrapper">
+                <span class="search-icon">🔍</span>
 
-@else
-
-    <div class="empty-state">
-        <h3>No students found</h3>
-
-        @if (request('search') && request('course_id'))
-            <p>
-                No student named
-                <strong>{{ request('search') }}</strong>
-                is enrolled in the selected course.
-            </p>
-
-        @elseif (request('search'))
-            <p>
-                No student found with that name.
-            </p>
-
-        @elseif (request('course_id'))
-            <p>
-                No students are enrolled in the selected course.
-            </p>
-
-        @else
-            <p>
-                No admissions found.
-            </p>
-        @endif
-    </div>
-
-@endif
-
-    @if(request('search'))
-        <a href="/teacher/dashboard">
-            Clear
-        </a>
-    @endif
-
-    </form>
+                <input
+                    type="text"
+                    id="search"
+                    name="search"
+                    value="{{ request('search') }}"
+                    placeholder="Enter student name..."
+                >
+            </div>
+        </div>
 
 
-    <div class="filter">
+        <!-- Course Filter -->
+        <div class="filter-group">
+            <label for="course_id">Course</label>
 
-        <form method="GET" action="/teacher/dashboard">
+            <select id="course_id" name="course_id">
+                <option value="">All Courses</option>
 
-            <label>
-                Filter by Course:
-            </label>
-
-            <select name="course_id">
-
-                <option value="">
-                    All Courses
-                </option>
-
-                @foreach($courses as $course)
-
+                @foreach ($courses as $course)
                     <option
                         value="{{ $course->id }}"
                         {{ request('course_id') == $course->id ? 'selected' : '' }}
                     >
-
                         {{ $course->name }}
-
                     </option>
-
                 @endforeach
-
             </select>
+        </div>
 
-            <button type="submit">
-                Filter
+
+        <!-- Search Button -->
+        <div class="filter-button-group">
+
+            <button type="submit" class="search-btn">
+                🔍 Search
             </button>
 
-        </form>
+            <a href="{{ url('/teacher/dashboard') }}" class="clear-btn">
+                Clear
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<!-- No Student Found Message -->
+@if ($admissions->count() === 0)
+
+    <div class="no-results">
+
+        <div class="no-results-icon">
+            🔎
+        </div>
+
+        <h3>No Student Found</h3>
+
+        <p>
+            No student matches the selected search or course filter.
+        </p>
 
     </div>
+
+@endif
 
 
     <div class="table-box">

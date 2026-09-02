@@ -26,8 +26,7 @@ class TeacherDashboardController extends Controller
             });
         }
 
-        // If a course was selected from the dropdown,
-        // only show admissions belonging to that course
+
         if ($request->course_id) {
             $query->where('course_id', $request->course_id);
         }

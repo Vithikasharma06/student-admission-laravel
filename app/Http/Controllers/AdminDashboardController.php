@@ -22,13 +22,13 @@ class AdminDashboardController extends Controller
 
             $search = $request->search;
 
-            $query->whereHas('user', function ($q) use ($search) {
-                $q->where('name', 'like', '%' . $search . '%');
-            });
+                $query->whereHas('user', function ($q) use ($search) {
+                    $q->where('name', 'like', '%' . $search . '%');
+                });
 
-            if ($request->filled('course_id')) {
-        $query->where('course_id', $request->course_id);
-    }
+                if ($request->filled('course_id')) {
+            $query->where('course_id', $request->course_id);
+        }
 
         }
 
@@ -40,7 +40,8 @@ class AdminDashboardController extends Controller
         // Send user and admissions to the Blade view
         return view('admin.dashboard', compact(
             'user',
-            'admissions'
+            'admissions',
+            'courses'
         ));
     }
 
