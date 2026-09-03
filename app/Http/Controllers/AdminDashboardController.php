@@ -10,16 +10,15 @@ class AdminDashboardController extends Controller
 {
     public function index(Request $request)
     {
-        // Get the currently logged-in user
+        
         $user = Auth::user();
 
-        // Start building the admissions query
+        
         $query = Admission::with(['user', 'course'])
             ->orderBy('created_at', 'desc');
 
-        // Search student by name
+        
         if ($request->filled('search')) {
-
             $search = $request->search;
 
                 $query->whereHas('user', function ($q) use ($search) {
@@ -32,11 +31,8 @@ class AdminDashboardController extends Controller
 
         }
 
-        // Execute the query
         $admissions = $query->get();
-
         $courses = \App\Models\Course::all();
-
         // Send user and admissions to the Blade view
         return view('admin.dashboard', compact(
             'user',
@@ -49,13 +45,9 @@ class AdminDashboardController extends Controller
     public function approve($id)
     {
         $admission = Admission::findOrFail($id);
-
         $admission->status = 'approved';
-
         $admission->rejected_reason = null;
-
         $admission->save();
-
         return redirect('/admin/dashboard')
             ->with('success', 'Admission approved successfully.');
     }
@@ -66,15 +58,10 @@ class AdminDashboardController extends Controller
         $request->validate([
             'rejected_reason' => 'required|string|max:1000',
         ]);
-
         $admission = Admission::findOrFail($id);
-
         $admission->status = 'rejected';
-
         $admission->rejected_reason = $request->rejected_reason;
-
         $admission->save();
-
         return redirect('/admin/dashboard')
             ->with('success', 'Admission rejected successfully.');
     }
@@ -83,9 +70,7 @@ class AdminDashboardController extends Controller
     public function destroy($id)
     {
         $admission = Admission::findOrFail($id);
-
         $admission->delete();
-
         return redirect('/admin/dashboard')
             ->with('success', 'Admission deleted successfully.');
     }

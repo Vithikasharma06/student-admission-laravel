@@ -6,6 +6,9 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use App\Http\Requests\RegisterRequest;
+use App\Http\Requests\LoginRequest;
+use App\Http\Requests\ResetPasswordRequest;
 
 class AuthController extends Controller
 {
@@ -26,45 +29,26 @@ class AuthController extends Controller
     }
 
 
-    public function register(Request $request)
+    public function register(RegisterRequest $request)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-
-            'email' => 'required|email|max:255|unique:users,email',
-
-            'password' => 'required|min:8|confirmed',
-        ]);
-
+        $validated = $request->validated();
 
         $user = User::create([
             'name' => $validated['name'],
-
             'email' => $validated['email'],
-
             'password' => Hash::make($validated['password']),
-
             'role' => 'student',
         ]);
 
-
         Auth::login($user);
-
         $request->session()->regenerate();
-
-
         return redirect('/student/dashboard');
     }
 
 
-    public function login(Request $request)
+    public function login(LoginRequest $request)
     {
-        $credentials = $request->validate([
-            'email' => 'required|email',
-
-            'password' => 'required',
-        ]);
-
+        $credentials = $request->validateD();
 
         if (Auth::attempt($credentials)) {
 
@@ -103,22 +87,15 @@ class AuthController extends Controller
     public function logout(Request $request)
     {
         Auth::logout();
-
         $request->session()->invalidate();
-
         $request->session()->regenerateToken();
-
-
         return redirect('/login');
     }
 
-    public function resetPassword(Request $request)
+    public function resetPassword(ResetPasswordRequest $request)
 {
-    $validated = $request->validate([
-        'email' => 'required|email|exists:users,email',
-        'password' => 'required|string|min:8|confirmed',
-    ]);
-
+    $validated = $request->validated();
+    
     $user = User::where('email', $validated['email'])->first();
 
     $user->password = Hash::make($validated['password']);

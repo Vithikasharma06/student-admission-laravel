@@ -286,7 +286,6 @@
                         placeholder="Enter your full name"
                         required
                     >
-
                 </div>
 
 
@@ -325,10 +324,7 @@
                         placeholder="Create a password"
                         required
                     >
-
-                    <div class="password-hint">
-                        Password must contain at least 8 characters.
-                    </div>
+  
 
                 </div>
 
@@ -348,7 +344,7 @@
                         placeholder="Confirm your password"
                         required
                     >
-
+ 
                 </div>
 
 
